@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Avşa Adası Otel | Denis Eren Otel Rezervasyon</title>
+    <meta name="description" content="Avşa Adası’nda merkeze yakın, konforlu ve uygun fiyatlı otel. Hemen rezervasyon yapın.">
+    <meta name="keywords" content="Avşa adası otel, Avşa otelleri, Denis Eren Otel, Avşa konaklama, Avşa pansiyon, uygun fiyatlı otel Avşa">
+    <meta name="author" content="Denis Eren Otel">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Avşa Adası Otel | Denis Eren Otel Rezervasyon">
+    <meta property="og:description" content="Avşa Adası’nda merkeze yakın, konforlu ve uygun fiyatlı otel. Hemen rezervasyon yapın.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0ea5e9',
+                            dark: '#0284c7',
+                            sand: '#f5f5f0',
+                            gray: '#f9fafb',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-btn {
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+
+    <!-- Schema.org Hotel Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Hotel",
+      "name": "Denis Eren Otel",
+      "description": "Avşa Adası'nda merkeze yakın, konforlu ve uygun fiyatlı otel. Temiz odalar ve güler yüzlü hizmet.",
+      "image": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1920&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Avşa Adası",
+        "addressRegion": "Balıkesir",
+        "addressCountry": "TR"
+      },
+      "telephone": "+905316089026",
+      "priceRange": "₺₺",
+      "starRating": {
+        "@type": "Rating",
+        "ratingValue": "4"
+      }
+    }
+    </script>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-white selection:bg-brand-blue selection:text-white">
+
+    <!-- Sticky Navbar -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-serif font-bold text-white transition-colors duration-300" id="logo">
+                    Denis Eren <span class="text-brand-blue">Otel</span>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hakkimizda" class="text-white hover:text-brand-blue font-medium transition-colors menu-link">Hakkımızda</a>
+                    <a href="#odalar" class="text-white hover:text-brand-blue font-medium transition-colors menu-link">Odalarımız</a>
+                    <a href="#galeri" class="text-white hover:text-brand-blue font-medium transition-colors menu-link">Galeri</a>
+                    <a href="#iletisim" class="text-white hover:text-brand-blue font-medium transition-colors menu-link">İletişim</a>
+                    <a href="#rezervasyon" class="bg-brand-blue hover:bg-brand-dark text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Rezervasyon Yap
+                    </a>
+                </nav>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none menu-link">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl flex-col pb-4 px-4 border-t border-gray-100">
+            <a href="#hakkimizda" class="block py-3 text-gray-800 font-medium border-b border-gray-50">Hakkımızda</a>
+            <a href="#odalar" class="block py-3 text-gray-800 font-medium border-b border-gray-50">Odalarımız</a>
+            <a href="#galeri" class="block py-3 text-gray-800 font-medium border-b border-gray-50">Galeri</a>
+            <a href="#iletisim" class="block py-3 text-gray-800 font-medium border-b border-gray-50">İletişim</a>
+            <a href="#rezervasyon" class="block mt-4 text-center bg-brand-blue text-white py-3 rounded-lg font-semibold">Rezervasyon Yap</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.hizliresim.com/66nxcsz.jpeg" alt="Avşa Adası Denis Eren Otel Plaj ve Deniz Manzarası" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gray-900 bg-opacity-40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 drop-shadow-lg leading-tight">
+                Avşa’da Huzurlu <br/>Tatilin Adresi
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-100 mb-10 drop-shadow font-light max-w-2xl mx-auto">
+                Merkeze ve limana yürüme mesafesinde, evinizin rahatlığında konforlu odalar.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#rezervasyon" class="w-full sm:w-auto px-8 py-4 bg-brand-blue hover:bg-brand-dark text-white rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-brand-blue/50 flex items-center justify-center">
+                    <i class="fas fa-calendar-check mr-2"></i> Rezervasyon Yap
+                </a>
+                <a href="https://wa.me/905316089026" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-gray-50 text-gray-800 rounded-full font-bold text-lg transition-all shadow-lg flex items-center justify-center">
+                    <i class="fab fa-whatsapp text-green-500 text-xl mr-2"></i> WhatsApp ile İletişim
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce text-white">
+            <a href="#hakkimizda"><i class="fas fa-chevron-down text-2xl drop-shadow-md"></i></a>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="py-12 bg-white relative -mt-8 z-20 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4 transition-transform hover:-translate-y-1">
+                <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-4 text-brand-blue text-2xl">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">Tertemiz Odalar</h3>
+                <p class="text-sm text-gray-500">Günlük temizlik garantisi</p>
+            </div>
+            <div class="p-4 transition-transform hover:-translate-y-1">
+                <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-4 text-brand-blue text-2xl">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">Uygun Fiyat</h3>
+                <p class="text-sm text-gray-500">Bütçe dostu konaklama</p>
+            </div>
+            <div class="p-4 transition-transform hover:-translate-y-1">
+                <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-4 text-brand-blue text-2xl">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">Merkezi Konum</h3>
+                <p class="text-sm text-gray-500">Denize ve çarşıya yakın</p>
+            </div>
+            <div class="p-4 transition-transform hover:-translate-y-1">
+                <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-4 text-brand-blue text-2xl">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">Memnun Müşteri</h3>
+                <p class="text-sm text-gray-500">%100 misafir memnuniyeti</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="hakkimizda" class="py-20 bg-brand-sand">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://i.hizliresim.com/7h92x2h.jpeg" alt="Denis Eren Otel Dış Görünüm" class="rounded-2xl shadow-xl w-full object-cover h-[400px]">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl hidden md:block">
+                            <p class="font-serif text-4xl font-bold text-brand-blue mb-1">10+</p>
+                            <p class="text-gray-600 font-medium">Yıllık Tecrübe</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <span class="text-brand-blue font-semibold tracking-wider uppercase text-sm">Hakkımızda</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-2 mb-6">Denis Eren Otel'e Hoş Geldiniz</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Avşa Adası'nın kalbinde yer alan Denis Eren Otel, sizlere huzurlu, temiz ve güvenli bir tatil deneyimi sunmak için tasarlandı. Limana ve plajlara sadece birkaç dakikalık yürüme mesafesinde olan otelimiz, konum avantajıyla tatilinizi kolaylaştırıyor.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check-circle text-brand-blue mr-3"></i> Kesintisiz Konfor Deneyimi
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check-circle text-brand-blue mr-3"></i> Hijyenik ve Dezenfekte Edilmiş Odalar
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check-circle text-brand-blue mr-3"></i> Eğlence Merkezlerine Yakınlık
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-utensils text-brand-blue mr-3"></i> Kahvaltı fiyata dahil değildir (Ek ücrete tabi anlaşmalı restoranlarımız bulunmaktadır)
+                        </li>
+                    </ul>
+                    <a href="#iletisim" class="inline-flex items-center font-bold text-brand-blue hover:text-brand-dark transition-colors">
+                        Konumumuzu İnceleyin <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AMENITIES SECTION -->
+    <section id="odalar" class="py-20 bg-brand-gray">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-blue font-semibold tracking-wider uppercase text-sm">Ayrıcalıklarımız</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-2 mb-4">Konum Avantajlarımız</h2>
+                <p class="text-gray-600">Avşa'nın tam kalbinde, her yere yürüme mesafesinde olmanın ayrıcalığını yaşayın.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-blue text-3xl">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">İskele Yanı</h3>
+                    <p class="text-gray-600 text-sm">Feribot ve deniz otobüsü iskelesine sadece birkaç dakikalık yürüme mesafesindeyiz. Bavul taşıma derdine son!</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-blue text-3xl">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Çarşı Merkezinde</h3>
+                    <p class="text-gray-600 text-sm">Avşa'nın meşhur çarşısına, marketlere ve restoranlara komşu konumda, hayatın tam içindeyiz.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-blue text-3xl">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Eğlenceye Yakın</h3>
+                    <p class="text-gray-600 text-sm">Gece hayatının kalbi olan Barlar Sokağı ve mekanlara yürüme mesafesinde, ulaşım sorunu yaşamadan eğlenin.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-blue text-3xl">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Plaja Yakınlık</h3>
+                    <p class="text-gray-600 text-sm">Serin sulara ve kızgın kumlara ulaşmak otelimizden sadece birkaç dakikalık yürüme mesafesinde.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="galeri" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-blue font-semibold tracking-wider uppercase text-sm">Fotoğraflar</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-2">Otelimizden Kareler</h2>
+            </div>
+
+            <div class="flex overflow-x-auto gap-4 pb-8 snap-x snap-mandatory" style="scrollbar-width: thin;">
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/6xnkw3w.jpeg" alt="Otelimizden Kareler 1" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/tdpesj3.jpeg" alt="Otelimizden Kareler 2" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/dww84wl.jpeg" alt="Otelimizden Kareler 3" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/qnpv0mo.jpeg" alt="Otelimizden Kareler 4" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/iiad159.jpeg" alt="Otelimizden Kareler 5" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/b57vbw7.jpeg" alt="Otelimizden Kareler 6" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/qljhqjl.jpeg" alt="Otelimizden Kareler 7" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item aspect-square flex-none w-64 md:w-80 snap-center block rounded-2xl">
+                    <img src="https://i.hizliresim.com/p04f9gu.jpeg" alt="Otelimizden Kareler 8" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="video" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-blue font-semibold tracking-wider uppercase text-sm">Tanıtım</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-2">Otelimizi Keşfedin</h2>
+                <p class="text-gray-600 mt-4 mb-6">Kısa tanıtım videomuzu izleyerek otelimiz hakkında daha fazla fikir edinin.</p>
+                <button id="toggleVideoBtn" class="bg-brand-blue hover:bg-brand-dark text-white px-6 py-2 rounded-full font-medium transition-all shadow inline-flex items-center">
+                    <i class="fas fa-video mr-2"></i> Videoyu Aç / Gizle
+                </button>
+            </div>
+
+            <!-- Video Container (Küçültüldü ve gizleme/açma özelliği eklendi) -->
+            <div id="videoContainer" class="max-w-sm mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-sand bg-black relative transition-all duration-300 block">
+                <button id="closeVideoBtn" class="absolute top-3 right-3 z-10 bg-black/60 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+                <video id="promoVideo" controls autoplay muted loop playsinline style="width:100%" class="w-full h-auto object-cover">
+                    <source src="https://res.cloudinary.com/dnnyjbr7j/video/upload/v1776093642/deniss_fstuga.mp4" type="video/mp4">
+                    Tarayıcınız video etiketini desteklemiyor.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION SECTION -->
+    <section id="rezervasyon" class="py-20 bg-brand-sand relative">
+        <div class="absolute top-0 left-0 w-full h-1/2 bg-brand-blue rounded-b-[50px] md:rounded-b-[100px]"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <div class="bg-gray-900 text-white p-10 md:w-2/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-3xl font-serif font-bold mb-4">Tatilinizi Planlayın</h3>
+                        <p class="text-gray-400 mb-8">Hemen form doldurarak müsaitlik durumu ve fiyat bilgisi alın.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt mt-1.5 text-brand-blue mr-4"></i>
+                                <div>
+                                    <p class="text-sm text-gray-400">Hemen Arayın</p>
+                                    <a href="tel:+905316089026" class="text-lg font-bold hover:text-brand-blue transition-colors">0531 608 90 26</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-whatsapp mt-1.5 text-brand-blue mr-4 text-xl"></i>
+                                <div>
+                                    <p class="text-sm text-gray-400">WhatsApp Hattı</p>
+                                    <a href="https://wa.me/905316089026" target="_blank" class="text-lg font-bold hover:text-brand-blue transition-colors">Mesaj Gönder</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 md:w-3/5">
+                    <form action="https://formspree.io/f/mvzvldre" method="POST" id="reservationForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ad Soyad</label>
+                                <input type="text" name="ad_soyad" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all" placeholder="Adınız Soyadınız">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Telefon</label>
+                                <input type="tel" name="telefon" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all" placeholder="05XX XXX XX XX">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Giriş Tarihi</label>
+                                <input type="date" name="giris_tarihi" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-600">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Çıkış Tarihi</label>
+                                <input type="date" name="cikis_tarihi" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-600">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-blue hover:bg-brand-dark text-white font-bold py-4 rounded-xl text-lg transition-colors shadow-lg">
+                            Rezervasyon Talebi Gönder <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section id="iletisim" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-blue font-semibold tracking-wider uppercase text-sm">Konum</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-2">Bize Ulaşın</h2>
+                <p class="text-gray-600 mt-4">Avşa Adası'nın merkezinde, denize ve limana çok yakın konumdayız.</p>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl h-[400px] border border-gray-100">
+                <iframe src="https://maps.google.com/maps?q=Deniz,%20Sultan%20Sk.,%2010360%20Marmara%20adalar/Bal%C4%B1kesir&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="text-2xl font-serif font-bold text-white mb-4 block">
+                        Denis Eren <span class="text-brand-blue">Otel</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Avşa Adası'nda huzurlu bir tatil için bizi tercih ettiğiniz için teşekkür ederiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-lg">İletişim Bilgileri</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-brand-blue"></i>
+                            <a href="tel:+905316089026" class="text-sm hover:text-white transition-colors">0531 608 90 26</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-instagram mr-3 text-brand-blue text-lg"></i>
+                            <a href="https://www.instagram.com/deniseren_otel_avsa" target="_blank" class="text-sm hover:text-white transition-colors">@deniseren_otel_avsa</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Denis Eren Otel Avşa. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/905316089026" target="_blank" class="whatsapp-btn fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const header = document.getElementById('header');
+        const logo = document.getElementById('logo');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('glass-nav', 'py-2');
+                header.classList.remove('py-4');
+                logo.classList.replace('text-white', 'text-gray-900');
+                menuLinks.forEach(link => link.classList.replace('text-white', 'text-gray-800'));
+            } else {
+                header.classList.remove('glass-nav', 'py-2');
+                header.classList.add('py-4');
+                logo.classList.replace('text-gray-900', 'text-white');
+                menuLinks.forEach(link => link.classList.replace('text-gray-800', 'text-white'));
+            }
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Video Açma / Kapatma (Toggle) İşlemi
+        const toggleVideoBtn = document.getElementById('toggleVideoBtn');
+        const closeVideoBtn = document.getElementById('closeVideoBtn');
+        const videoContainer = document.getElementById('videoContainer');
+        const promoVideo = document.getElementById('promoVideo');
+
+        function toggleVideo() {
+            if (videoContainer.classList.contains('hidden')) {
+                videoContainer.classList.remove('hidden');
+                promoVideo.play();
+            } else {
+                videoContainer.classList.add('hidden');
+                promoVideo.pause(); // Kapatıldığında videoyu durdur
+            }
+        }
+
+        if(toggleVideoBtn && closeVideoBtn && videoContainer) {
+            toggleVideoBtn.addEventListener('click', toggleVideo);
+            closeVideoBtn.addEventListener('click', toggleVideo);
+        }
+    </script>
+</body>
+</html>
